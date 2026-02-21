@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import Head from "next/head";
 
 export interface Product {
-  id: number;
+  id: string;
   title: string;
   description: string;
   price: number;
@@ -51,7 +51,7 @@ const ProductPage: NextPage<ProductPageProps> = ({ product, error }) => {
 
 // Server-side fetching for dynamic product
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const { id } = context.params;
+  const { id } = context.params as {id:string};
   console.log("context:", context);
   try {
     // Example: Replace with your real API endpoint

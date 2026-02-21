@@ -1,10 +1,10 @@
 import { GetServerSideProps, NextPage } from "next";
 import Link from "next/link";
 import Head from "next/head";
-import Styles from "./product.module.css";
+import Styles from "../product.module.css";
 
 interface Product {
-  id: number;
+  id: string;
   title: string;
   description: string;
   price: number;
